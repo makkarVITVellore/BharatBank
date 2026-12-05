@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: accounts
+  datasource:
+    url: "jdbc:h2:mem:testdb"
+    username: sa
+    password: ''
+  h2:
+    console:
+      enabled: true
+  jpa:
+    database-platform: "org.hibernate.dialect.H2Dialect"
+    hibernate:
+      ddl-auto: update
+    show-sql: true #we are telling jpa to print all the generated sql queries on the console
+
+
+#In Spring Boot, we need not mention/configure the DB-specific driver here. It will be detected automatically
+  #based on the datasource url prefix (jdbc:h2,jdbc:mysql, etc.). The driver's implementation comes from the
+#DB specific dependency that we have added in the pom.
+#Also, this url is specified under datasource because during startup,
+#1.Spring Boot reads the properties under spring datasource.
+#2.It creates and configures an implementation of DataSource interface i.e - HikariDataSource object
+#3.It supplies the database URL, username and password to that object.
+
+#testdb is the name that we have given to our in-memory DB.
+
+#The value - ${SERVER_PORT:8081} - means that SERVER_PORT is an environment variable/property
+#If this variable/property is configured on the server (in a config file), then that value will be used
+#If that value is absent, then the default value given after colon (8081) will be used.
+#Same is true for CONSOLE_LOG_PATTERN. Also, the property logging.pattern is used to apply
+#formatting to the console logs.
+server:
+  port: ${SERVER_PORT:8081}
+
+logging:
+  pattern:
+    console: ${CONSOLE_LOG_PATTERN:%green(%d{HH:mm:ss.SSS}) %blue(%-5level) %red([%thread]) %yellow(%logger{15}) - %cyan(%msg%n)}
